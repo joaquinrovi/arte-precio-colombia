@@ -118,17 +118,17 @@ test("el modelo de galería publicado reproduce el ejemplo de óleo en ambas ori
   assert.equal(estimateGalleryOil(gallery, { width: 80, height: 60, year: 2026 }), price);
 });
 
-test("el total de galería incluye el IVA del 19 % sobre la base y el marco opcional", () => {
+test("el total conserva el precio de catálogo y suma el marco final sin recargos", () => {
   const price = estimateGalleryOil(gallery, { width: 60, height: 80, year: 2026 });
-  const withoutFrame = { base: 2_962_641, frameCost: null, subtotal: 2_962_641, vat: 562_902, total: 3_525_543 };
+  const withoutFrame = { catalogPrice: 2_962_641, frameCost: null, total: 2_962_641 };
   assert.deepEqual(galleryQuote(price), withoutFrame);
   assert.deepEqual(galleryQuote(price, 0), { ...withoutFrame, frameCost: 0 });
   assert.deepEqual(galleryQuote(price, 100_000), {
-    base: 2_962_641, frameCost: 100_000, subtotal: 3_062_641, vat: 581_902, total: 3_644_543,
+    catalogPrice: 2_962_641, frameCost: 100_000, total: 3_062_641,
   });
   assert.equal(galleryQuote(null, 100_000), null);
   assert.equal(galleryQuote(price, -1), null);
-  assert.equal(galleryQuote(Number.MAX_SAFE_INTEGER), null);
+  assert.equal(galleryQuote(Number.MAX_SAFE_INTEGER, 1), null);
 });
 
 test("la referencia de galería omite las medidas fuera de cobertura", () => {
