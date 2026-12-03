@@ -7,7 +7,7 @@
   <meta name="description" content="Estima el precio de remate de una obra de arte en Bogotá, en pesos colombianos.">
   <title>Cotizador de obras de arte</title>
   <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./app.mjs?v=1f08981"></script>
+  <script type="module" src="./app.mjs?v=aviso-artista-1"></script>
 </head>
 <body>
   <header class="site-header">
@@ -159,7 +159,10 @@
           <p class="quote-status" id="quote-status">Tu estimación aparecerá aquí</p>
           <p class="quote-price" id="quote-price" hidden></p>
           <p class="quote-caption" id="quote-caption">Completa la ficha y pulsa Calcular estimación.</p>
-          <p class="quote-artist" id="quote-artist" hidden></p>
+          <p class="quote-artist" id="quote-artist" hidden>
+            <strong id="quote-artist-warning" hidden>Sin ajuste por artista.</strong>
+            <span id="quote-artist-detail"></span>
+          </p>
         </div>
 
         <p class="result-note">El <a href="#precio-de-martillo">precio de martillo</a> excluye la comisión del comprador. Si vas a crear una obra para un cliente, puedes <a href="./encargos/">calcular un presupuesto de encargo</a>.</p>
@@ -177,7 +180,7 @@
       </div>
       <div class="guide-item">
         <h3>Precisión observada</h3>
-        <p>En 179 lotes de 2026, el error porcentual absoluto mediano fue del 54&nbsp;%. Entre los 31 lotes de artistas nuevos para el modelo predictivo, fue del 85&nbsp;%.</p>
+        <p>En 179 lotes de 2026, el error porcentual absoluto mediano fue del 54&nbsp;%. En los 52 lotes sin ajuste por artista, fue del 84,5&nbsp;%. Son resultados del conjunto evaluado y no indican el margen de error de una obra individual.</p>
       </div>
     </section>
   </main>
