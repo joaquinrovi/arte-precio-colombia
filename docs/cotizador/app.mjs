@@ -25,6 +25,8 @@ const quoteStatus = byId("quote-status");
 const quotePrice = byId("quote-price");
 const quoteCaption = byId("quote-caption");
 const quoteArtist = byId("quote-artist");
+const quoteArtistWarning = byId("quote-artist-warning");
+const quoteArtistDetail = byId("quote-artist-detail");
 const quote = quotePrice.parentElement;
 
 const storageKey = "arte-precio-colombia:artistas-guardados";
@@ -181,9 +183,9 @@ function showEstimate(price, artist) {
   const rounded = Math.round(price / priceStep) * priceStep;
   const descriptions = {
     modeled: `${artist.label} · ${artist.count} lotes en el entrenamiento.`,
-    rare: `${artist.label} · ${artist.count} ${artist.count === 1 ? "lote" : "lotes"} en el entrenamiento. La estimación se basa en las características de la obra, dada la escasez de registros del artista.`,
-    unknown: `${artist.label} · Artista nuevo para el modelo. La referencia se basa en las características de la obra. En 2026, el error porcentual absoluto mediano para artistas nuevos fue del 85 %.`,
-    unspecified: "Estimación basada en las características ingresadas, sin identificar al artista.",
+    rare: `${artist.label} · ${artist.count} ${artist.count === 1 ? "lote" : "lotes"} en el entrenamiento. La referencia usa las características de la obra.`,
+    unknown: `${artist.label} · El modelo no encontró un historial para este nombre. La referencia usa las características de la obra.`,
+    unspecified: "No ingresaste un nombre. La referencia usa las características de la obra.",
   };
 
   quote.dataset.state = "result";
@@ -191,7 +193,8 @@ function showEstimate(price, artist) {
   quotePrice.textContent = rounded ? money.format(rounded) : `Menos de ${money.format(priceStep)}`;
   quotePrice.hidden = false;
   quoteCaption.textContent = `Pesos colombianos · Redondeo en múltiplos de ${money.format(priceStep)}`;
-  quoteArtist.textContent = descriptions[artist.status];
+  quoteArtistWarning.hidden = artist.status === "modeled";
+  quoteArtistDetail.textContent = descriptions[artist.status];
   quoteArtist.hidden = false;
   result.focus({ preventScroll: true });
   result.scrollIntoView({ block: "nearest" });
