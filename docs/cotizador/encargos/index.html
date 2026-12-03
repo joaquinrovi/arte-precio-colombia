@@ -8,7 +8,7 @@
   <title>Precios de referencia para encargos de arte</title>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="./referencias.css?v=8">
-  <script type="module" src="./referencias.mjs?v=7"></script>
+  <script type="module" src="./referencias.mjs?v=8"></script>
 </head>
 <body>
   <header class="site-header">
@@ -68,9 +68,9 @@
             </div>
 
             <div class="field reference-frame">
-              <label for="frame-cost">Costo cotizado del marco (COP) <span class="optional">Opcional</span></label>
+              <label for="frame-cost">Precio final cotizado del marco (COP) <span class="optional">Opcional</span></label>
               <input id="frame-cost" name="frameCost" type="number" inputmode="numeric" min="0" max="999999999" step="1" aria-describedby="frame-help">
-              <p class="hint" id="frame-help">Este costo se suma a la referencia de galería y a las ofertas sin enmarcar de la medida exacta.</p>
+              <p class="hint" id="frame-help">Ingresa el total que te cotizaron por el marco, con impuestos si aplican. El cotizador lo suma tal como lo ingresas, a la referencia de galería o a una oferta sin enmarcar de la medida exacta.</p>
             </div>
 
             <div class="form-actions">
@@ -98,7 +98,7 @@
         <article class="offer-card" id="gallery-reference" aria-labelledby="gallery-title" hidden>
           <div class="offer-heading">
             <h3 id="gallery-title">Referencia experimental de galería</h3>
-            <p class="offer-note" id="gallery-total-label" hidden>Total orientativo con IVA</p>
+            <p class="offer-note" id="gallery-total-label" hidden>Total orientativo</p>
             <div class="offer-price" id="gallery-price" hidden></div>
           </div>
           <dl class="offer-details" id="gallery-breakdown" hidden></dl>

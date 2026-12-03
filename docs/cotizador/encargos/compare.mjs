@@ -75,12 +75,9 @@ export function frameTotal(offer, frameCost) {
 
 export function galleryQuote(estimate, frameCost = null) {
   if (!Number.isFinite(estimate)) return null;
-  const base = Math.round(estimate);
-  const subtotal = addFrameCost(base, frameCost ?? 0);
-  if (subtotal === null) return null;
-
-  const vat = Math.round(subtotal * 0.19);
-  const total = subtotal + vat;
-  if (!Number.isSafeInteger(total)) return null;
-  return { base, frameCost, subtotal, vat, total };
+  // The model estimates the published catalog price, not a pre-tax price.
+  const catalogPrice = Math.round(estimate);
+  const total = addFrameCost(catalogPrice, frameCost ?? 0);
+  if (total === null) return null;
+  return { catalogPrice, frameCost, total };
 }
