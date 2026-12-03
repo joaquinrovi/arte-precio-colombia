@@ -1,4 +1,4 @@
-import { findComparableOffers, frameTotal, galleryQuote } from "./compare.mjs?v=6";
+import { findComparableOffers, frameTotal, galleryQuote } from "./compare.mjs?v=7";
 import { oilDurationRange } from "./oil-duration.mjs";
 
 const form = document.querySelector("#references-form");
@@ -117,14 +117,10 @@ function showGalleryPrice(price, frameCost) {
   galleryBreakdown.replaceChildren();
   if (quote === null) return;
 
-  galleryBreakdown.append(detail("Precio base estimado", money.format(quote.base)));
+  galleryBreakdown.append(detail("Precio de catálogo estimado (IVA incluido)", money.format(quote.catalogPrice)));
   if (quote.frameCost !== null) {
-    galleryBreakdown.append(
-      detail("Marco cotizado", money.format(quote.frameCost)),
-      detail("Subtotal", money.format(quote.subtotal)),
-    );
+    galleryBreakdown.append(detail("Marco (precio final ingresado)", money.format(quote.frameCost)));
   }
-  galleryBreakdown.append(detail("IVA (19 %)", money.format(quote.vat)));
 }
 
 function showGalleryReference(gallery, query, frameCost) {
@@ -136,7 +132,7 @@ function showGalleryReference(gallery, query, frameCost) {
       price = gallery.estimate(gallery.model, { width: query.width, height: query.height, year });
       caption = price === null
         ? "Estas medidas quedan fuera de la cobertura del modelo de óleo."
-        : "El modelo predictivo estima un precio de catálogo de La Galería Online para un óleo nuevo de estas medidas. El cálculo del total toma esa referencia como valor antes de IVA.";
+        : "La Galería Online indica que sus precios publicados incluyen IVA. La referencia estima ese precio de catálogo para un óleo nuevo de estas medidas.";
     } catch {
       caption = "No se pudo calcular la referencia experimental de galería.";
     }
